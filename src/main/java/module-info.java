@@ -5,4 +5,6 @@ module ec.edu.epn.recetas {
 
     opens ec.edu.epn.recetas to javafx.fxml;
     exports ec.edu.epn.recetas;
+    exports ec.edu.epn.recetas.controladores;
+    opens ec.edu.epn.recetas.controladores to javafx.fxml;
 }
