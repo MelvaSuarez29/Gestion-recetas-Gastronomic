@@ -30,7 +30,7 @@
 11. [Manejo de excepciones](#manejo-de-excepciones)
 12. [Pruebas sugeridas](#pruebas-sugeridas)
 14. [Notas de seguridad](#notas-de-seguridad)
-15. [Autor](#autor)
+
 
 ## Descripción
 
@@ -208,7 +208,6 @@ module ec.edu.esfot.recetas {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
-    requires com.mysql.cj;
 
     exports ec.edu.esfot.recetas;
     opens ec.edu.esfot.recetas.controladores to javafx.fxml;
