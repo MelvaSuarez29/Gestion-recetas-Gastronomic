@@ -20,28 +20,26 @@ public class LoginController {
     private final UsuarioDAO dao = new UsuarioDAO();
 
     @FXML
-    public void ingresar() {
-        String usuario = txtUsuario.getText();
+    private void ingresar() {
+        String usuario = txtUsuario.getText().trim();
         String clave = txtClave.getText();
-
         if (usuario.isBlank() || clave.isBlank()) {
-            lblMensaje.setText("Ingrese Usuario y Contraseña");
+            lblMensaje.setText("Ingrese usuario y contraseña.");
             return;
         }
-        try{
-            if(dao.autenticar(usuario, clave)){
+        try {
+            if (dao.autenticar(usuario, clave)) {
                 HelloApplication.abrirPrincipal(usuario);
-            }else{
-                lblMensaje.setText("Las credenciales ingresadas son Incorrectas. Intente Nuevamente");
+            } else {
+                lblMensaje.setText("Credenciales incorrectas.");
             }
         } catch (SQLException e) {
-            lblMensaje.setText("Error de conexion o consulta");
+            lblMensaje.setText("Error de conexión o consulta.");
             e.printStackTrace();
         } catch (IOException e) {
-            lblMensaje.setText("No se pudo abrir la ventana de Login");
+            lblMensaje.setText("No se pudo abrir la pantalla.");
             e.printStackTrace();
         } finally {
-            txtUsuario.clear();
             txtClave.clear();
         }
     }

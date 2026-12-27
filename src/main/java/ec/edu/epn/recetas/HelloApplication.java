@@ -14,25 +14,25 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         ventana = stage;
-        abrirlogin();
+        abrirLogin();
     }
-    public static void abrirlogin() throws IOException{
+
+    public static void abrirLogin() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("login-view.fxml"));
         ventana.setScene(new Scene(loader.load(), 252.0, 270.0));
-        ventana.setTitle("Recetas Login");
+        ventana.setTitle("Recetario - Acceso");
         ventana.show();
     }
 
-    public static void abrirPrincipal(String usuario) throws IOException{
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("recetas-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 840.0, 600.0);
-        RecetasController controller = fxmlLoader.getController();
-        ventana.setTitle("Recetario de Cocina");
-        ventana.setScene(scene);
+    public static void abrirPrincipal(String usuario) throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                HelloApplication.class.getResource("recetas-view.fxml"));
+        Scene escena = new Scene(loader.load(), 840, 600);
+        RecetasController controller = loader.getController();
+        controller.setUsuario(usuario);
+        ventana.setScene(escena);
+        ventana.setTitle("Recetario de cocina");
         ventana.show();
-    }
-    public static void main(String[] args) {
-        launch(args);
     }
 }

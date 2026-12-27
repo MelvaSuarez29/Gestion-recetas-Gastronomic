@@ -1,28 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="270.0" prefWidth="252.0" style="-fx-background-color: #FFF3E8;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-   fx:controller="ec.edu.epn.recetas.controladores.LoginController">
-   <children>
-      <Pane prefHeight="270.0" prefWidth="330.0">
-         <children>
-            <Label alignment="CENTER" prefHeight="78.0" prefWidth="252.0" text="Recetario">
-               <font>
-                  <Font name="System Bold" size="25.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" layoutX="60.0" layoutY="78.0" prefHeight="26.0" prefWidth="133.0" text="Acceso al Sistema" />
-            <TextField fx:id="txtUsuario" layoutX="52.0" layoutY="123.0" promptText="Usuario" />
-            <PasswordField fx:id="txtClave" layoutX="52.0" layoutY="164.0" promptText="Contraseña" />
-            <Button layoutX="94.0" layoutY="213.0" mnemonicParsing="false" onAction="#ingresar" style="-fx-background-color: #A66225;" text="Button" textFill="WHITE">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-         </children>
-      </Pane>
-   </children>
-</HBox>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="12" alignment="CENTER"
+      fx:controller="ec.edu.epn.recetas.controladores.LoginController"
+      style="-fx-background-color: #FFF3E8;">
+   <padding><Insets top="24" right="50" bottom="24" left="50"/></padding>
+   <Label text="Recetario" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+   <Label text="Acceso al sistema"/>
+   <TextField fx:id="txtUsuario" promptText="Usuario"/>
+   <PasswordField fx:id="txtClave" promptText="Contraseña"/>
+   <Button text="Ingresar" onAction="#ingresar" defaultButton="true"
+           style="-fx-background-color: #A66225; -fx-text-fill: white;"/>
+   <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>
