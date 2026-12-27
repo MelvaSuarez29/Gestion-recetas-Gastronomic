@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+fx:controller="ec.edu.epn.recetas.controladores.RecetasController">
+    <padding><Insets bottom="18" left="18" right="18" top="18" /></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #FFF3E8; -fx-padding: 12;">
+        <Label style="-fx-font-size: 22; -fx-font-weight: bold;" text="Recetario de cocina" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="lblUsuario" />
+        <Button onAction="#salir" text="Cerrar sesión" />
+    </HBox>
+    <TableView fx:id="tabla" prefHeight="226.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="50" text="ID" />
+            <TableColumn fx:id="colNombre" prefWidth="226" text="Nombre" />
+            <TableColumn fx:id="colIngrediente" prefWidth="225" text="Ingrediente principal" />
+            <TableColumn fx:id="colPorciones" prefWidth="100" text="Porciones" />
+            <TableColumn fx:id="colDificultad" prefWidth="135" text="Dificultad" />
+        </columns>
+    </TableView>
+    <GridPane hgap="12" vgap="10">
+        <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="Ingrediente principal" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <TextField fx:id="txtIngrediente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+        <Label text="Porciones" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtPorciones" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label text="Dificultad" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <ComboBox fx:id="cmbDificultad" prefWidth="180" promptText="Seleccione una opción" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+    </GridPane>
+    <HBox spacing="8">
+        <Button onAction="#insertar" style="-fx-background-color: #A66225; -fx-text-fill: white;" text="Agregar" />
+        <Button onAction="#actualizar" text="Modificar" />
+        <Button onAction="#eliminar" text="Eliminar" />
+        <Button onAction="#limpiar" text="Limpiar" />
+        <Button onAction="#recargar" text="Recargar" />
+    </HBox>
+    <Label fx:id="lblMensaje" prefHeight="18.0" prefWidth="108.0" wrapText="true" />
+</VBox>
