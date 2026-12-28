@@ -1,5 +1,6 @@
 package ec.edu.epn.recetas.controladores;
 
+import ec.edu.epn.recetas.HelloApplication;
 import ec.edu.epn.recetas.dao.RecetaDAO;
 import ec.edu.epn.recetas.excepciones.PorcionesInvalidasException;
 import ec.edu.epn.recetas.modelos.Receta;
@@ -7,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
 import java.sql.SQLException;
 
 
@@ -105,10 +107,30 @@ public class RecetasController {
 
     @FXML
     private void eliminar() {
+        Receta registro = tabla.getSelectionModel().getSelectedItem();
+        if(registro == null){
+            error("Seleccione un registro para eliminar",null);
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+        "¿Eliminar "+registro.getNombre() +"?");
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                != ButtonType.OK) return;
+        try{
+            int filas = dao.eliminar(registro.getId());
+            refrescar("Eliminadas: "+filas+".");
+        } catch (SQLException e) {
+            error("No se pudo eliminar.", e);
+        }
     }
 
     @FXML
     public void limpiar() {
+        tabla.getSelectionModel().clearSelection();
+        txtNombre.clear();
+        txtIngrediente.clear();
+        txtPorciones.clear();
+        cmbDificultad.setValue("Básica");
     }
 
     @FXML
@@ -117,9 +139,15 @@ public class RecetasController {
     }
 
     @FXML
-    public void salir() {
+    private void salir() {
+        try{
+            HelloApplication.abrirLogin();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
-    public void error(String mensaje, Exception e) {
+
+    private void error(String mensaje, Exception e) {
         lblMensaje.setText(mensaje);
         if(e != null){
             e.printStackTrace(System.err);

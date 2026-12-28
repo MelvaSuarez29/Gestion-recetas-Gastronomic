@@ -48,10 +48,10 @@ public class RecetaDAO {
             return ps.executeUpdate();
         }
     }
-    public int eliminar(int id) throws SQLException {
+    public int eliminar (int id) throws SQLException{
         String sql = "DELETE FROM recetas WHERE id=?";
         try (Connection cn = Conexion.conectar();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+        PreparedStatement ps = cn.prepareStatement(sql)) {
             ps.setInt(1, id);
             return ps.executeUpdate();
         }
