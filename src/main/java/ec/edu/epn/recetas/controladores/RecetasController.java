@@ -22,42 +22,42 @@ public class RecetasController {
     private final RecetaDAO dao = new RecetaDAO();
 
     @FXML
-    public void initialize(){
+    private void initialize() {
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colIngrediente.setCellValueFactory(new PropertyValueFactory<>("ingrediente"));
         colPorciones.setCellValueFactory(new PropertyValueFactory<>("porciones"));
-        colDificultad.setCellValueFactory(new PropertyValueFactory<>("dificultad"));
-        cmbDificultad.getItems().setAll("Básico","Media","Avanzada");
-        cmbDificultad.setValue("Básico");
-        tabla.getSelectionModel().selectedItemProperty().addListener((obs, Anterior, actual) -> {
-            if(actual!=null){
-                llenarFormulario(actual);
-            }
-        });
+        colDificultad.setCellValueFactory(
+                new PropertyValueFactory<>("dificultad"));
+        cmbDificultad.getItems().setAll("Básica", "Media", "Avanzada");
+        cmbDificultad.setValue("Básica");
+        tabla.getSelectionModel().selectedItemProperty().addListener(
+                (obs, anterior, actual) -> {
+                    if (actual != null) llenarFormulario(actual);
+                });
         recargar();
     }
 
     private void llenarFormulario(Receta registro) {
         txtNombre.setText(registro.getNombre());
-        txtIngrediente.setText(registro.getIngredientes());
+        txtIngrediente.setText(registro.getIngrediente());
         txtPorciones.setText(String.valueOf(registro.getPorciones()));
         cmbDificultad.setValue(registro.getDificultad());
     }
-    private Receta leerFormulario(int id){
-        return new Receta(
-                id, txtNombre.getText().trim(),
+    private Receta leerFormulario(int id) {
+        return new Receta(id, txtNombre.getText().trim(),
                 txtIngrediente.getText().trim(),
                 Integer.parseInt(txtPorciones.getText().trim()),
                 cmbDificultad.getValue());
     }
-    private void refrescar(String mensaje){
-        try{
+    private void refrescar(String mensaje) {
+        try {
             tabla.getItems().setAll(dao.listar());
             limpiar();
-            lblMensaje.setText(mensaje +" Registros: "+tabla.getItems().size());
+            lblMensaje.setText(mensaje + " Registros: "
+                    + tabla.getItems().size());
         } catch (SQLException e) {
-            error(mensaje + "No se pudo recargar la tabla ",e);
+            error(mensaje + " No se pudo recargar la tabla.", e);
         }
     }
 
@@ -65,10 +65,11 @@ public class RecetasController {
         lblUsuario.setText("Sesión: "+usuario);
     }
 
-    public void insertar() {
-        try{
+    @FXML
+    private void insertar() {
+        try {
             int filas = dao.insertar(leerFormulario(0));
-            refrescar("Insertadas: "+filas+".");
+            refrescar("Insertadas: " + filas + ".");
         } catch (NumberFormatException e) {
             error("Porciones debe ser un entero.", null);
         } catch (PorcionesInvalidasException e) {
@@ -80,18 +81,42 @@ public class RecetasController {
         }
     }
 
-    public void actualizar() {
+    @FXML
+    private void actualizar() {
+        Receta registro = tabla.getSelectionModel().getSelectedItem();
+        if(registro == null){
+            error("Seleccione un registro para modificar",null);
+            return;
+        }
+        try{
+            int filas = dao.actualizar(leerFormulario(registro.getId()));
+            refrescar("Actualizadas: "+filas+".");
+        } catch (NumberFormatException e) {
+            error("Porciones debe ser un entero.", null);
+        } catch (PorcionesInvalidasException e) {
+            error(e.getMessage(), null);
+        } catch (IllegalArgumentException e) {
+            error(e.getMessage(), null);
+        } catch (SQLException e) {
+            error("No se pudo actualizar.", e);
+        }
+
     }
 
-    public void eliminar() {
+    @FXML
+    private void eliminar() {
     }
 
+    @FXML
     public void limpiar() {
     }
 
-    public void recargar() {
+    @FXML
+    private void recargar() {
+        refrescar("");
     }
 
+    @FXML
     public void salir() {
     }
     public void error(String mensaje, Exception e) {
