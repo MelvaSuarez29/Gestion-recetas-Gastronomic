@@ -20,7 +20,7 @@ public class HelloApplication extends Application {
     public static void abrirLogin() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("login-view.fxml"));
-        ventana.setScene(new Scene(loader.load(), 252.0, 270.0));
+        ventana.setScene(new Scene(loader.load(), 440, 330));
         ventana.setTitle("Recetario - Acceso");
         ventana.show();
     }
