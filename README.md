@@ -87,35 +87,46 @@ El `pom.xml` ya incluye las dependencias. **No agregues otro JAR JDBC.**
 ---
 
 ## Estructura del proyecto
+- Visualizar la estructura del proyecto cmd
+```bash
+npx tree-node-cli -I "node_modules|.git|.idea"
+```
 
 ```text
-recetario-cocina-javafx-tipo-b/
-├── pom.xml
+recetas
 ├── README.md
-├── Tipo_B_Recetas.sql
-└── src/
-    └── main/
-        ├── java/
-        │   ├── module-info.java
-        │   └── ec/edu/esfot/recetas/
-        │       ├── HelloApplication.java
-        │       ├── Launcher.java
-        │       ├── conexiones/
-        │       │   └── Conexion.java
-        │       ├── controladores/
-        │       │   ├── LoginController.java
-        │       │   └── RecetasController.java
-        │       ├── dao/
-        │       │   ├── UsuarioDAO.java
-        │       │   └── RecetaDAO.java
-        │       ├── excepciones/
-        │       │   └── PorcionesInvalidasException.java
-        │       └── modelos/
-        │           └── Receta.java
-        └── resources/
-            └── ec/edu/esfot/recetas/
-                ├── login-view.fxml
-                └── recetas-view.fxml
+├── pom.xml
+├── sql
+│   └── Tipo_B_Recetas.sql
+└── src
+    └── main
+        ├── java
+        │   ├── ec
+        │   │   └── edu
+        │   │       └── epn
+        │   │           └── recetas
+        │   │               ├── HelloApplication.java
+        │   │               ├── Launcher.java
+        │   │               ├── conexiones
+        │   │               │   └── Conexion.java
+        │   │               ├── controladores
+        │   │               │   ├── LoginController.java
+        │   │               │   └── RecetasController.java
+        │   │               ├── dao
+        │   │               │   ├── RecetaDAO.java
+        │   │               │   └── UsuarioDAO.java
+        │   │               ├── excepciones
+        │   │               │   └── PorcionesInvalidasException.java
+        │   │               └── modelos
+        │   │                   └── Receta.java
+        │   └── module-info.java
+        └── resources
+            └── ec
+                └── edu
+                    └── epn
+                        └── recetas
+                            ├── login-view.fxml
+                            └── recetas-view.fxml
 ```
 
 ### Responsabilidad de cada capa
@@ -332,6 +343,7 @@ para depuración.
   ejecutas dos veces, los `INSERT` fallarán por claves duplicadas.
 ---
 > ***Autor:*** *Melva P Suarez C.*  
+> El siguiente repositorio se lo realizó con fines académicos.
 > Repositorio: [Recetario Cocina](https://github.com/MelvaSuarez29/Gestion-recetas-Gastronomic.git)
 
 <div align="center">
